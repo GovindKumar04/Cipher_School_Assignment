@@ -16,7 +16,7 @@ exports.getSqlHint = async (req, res) => {
   `;
 
   try {
-    // Example using Gemini API
+    
     const response = await axios.post(
       `https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${process.env.LLM_API_KEY}`,
       {

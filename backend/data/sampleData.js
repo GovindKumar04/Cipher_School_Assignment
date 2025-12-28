@@ -71,7 +71,6 @@ for (let i = 1; i <= 90; i++) {
   const title = `Question ${i}: ${template.titleSuffix} (${diff})`;
   const description = `${template.description} This is a ${diff.toLowerCase()} level task.`;
 
-  // Select 2 tables per question for variety
   const tables = [commonTables[i % commonTables.length], commonTables[(i + 1) % commonTables.length]];
 
   const problemStatement = template.statement(tables[0], tables[1]);
@@ -98,14 +97,12 @@ for (let i = 1; i <= 90; i++) {
     sampleData: tables,
     hintPrompt: hintBase[diff],
     tests: (function(){
-      // basic keyword test per difficulty
       const base = diff === 'Easy'
         ? [ { type: 'mustContain', keywords: ['select'] } ]
         : diff === 'Medium'
           ? [ { type: 'mustContain', keywords: ['select', 'group by'] } ]
           : [ { type: 'mustContain', keywords: ['select', 'over'] } ];
 
-      // maintain the same illustrative expectedResult tests for the first 5 questions
       if (i === 1) {
         base.push({
           type: 'expectedResult',

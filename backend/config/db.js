@@ -2,7 +2,6 @@ const mongoose = require('mongoose');
 const { Pool } = require('pg');
 require('dotenv').config();
 
-// MongoDB Connection
 const connectMongo = async () => {
   try {
     await mongoose.connect(process.env.MONGO_URI);
@@ -13,7 +12,7 @@ const connectMongo = async () => {
   }
 };
 
-// PostgreSQL Sandbox Pool
+
 const pgPool = new Pool({
   user: process.env.PG_USER,
   host: process.env.PG_HOST,

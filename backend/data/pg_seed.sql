@@ -38,7 +38,7 @@ CREATE TABLE orders (
   total NUMERIC
 );
 
--- Insert rows that match the expectedResult tests in sampleData
+
 INSERT INTO departments (id, dept_name, location) VALUES
   (1, 'HR', 'HQ'),
   (2, 'Engineering', 'HQ');
