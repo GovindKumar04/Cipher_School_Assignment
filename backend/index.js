@@ -5,12 +5,11 @@ require('dotenv').config();
 
 const app = express();
 
-// Middleware
-// Allow CORS from the frontend (development). Explicitly set allowed origin.
+
 app.use(cors({ origin: process.env.CORS_ORIGIN || '*' }));
 app.use(express.json());
 
-// Fallback: ensure CORS headers are present on any response (helps on error paths)
+
 app.use((req, res, next) => {
 	res.setHeader('Access-Control-Allow-Origin', process.env.CORS_ORIGIN || '*');
 	res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,DELETE,OPTIONS');
@@ -18,14 +17,14 @@ app.use((req, res, next) => {
 	next();
 });
 
-// Connect Persistence DB (MongoDB) 
+ 
 connectMongo();
 
 app.get('/', (req, res) => {
   res.send('CipherStudio Backend is running!');
 });
 
-// Routes
+
 app.use('/api', require('./routes/api'));
 
 const PORT = process.env.PORT || 5000;

@@ -14,7 +14,7 @@ export default function App() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    // Generate 90 fallback assignments locally (30 Easy, 30 Medium, 30 Hard)
+
     const difficulties = Array.from({ length: 90 }, (_, i) => {
       const idx = i + 1;
       if (idx <= 30) return 'Easy';

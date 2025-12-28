@@ -1,7 +1,4 @@
--- Postgres seed for CipherSQLStudio sample questions
--- Drops existing tables and creates minimal schema used by sample tests
 
--- Drop in dependency order
 DROP TABLE IF EXISTS orders;
 DROP TABLE IF EXISTS employees;
 DROP TABLE IF EXISTS products;
@@ -62,5 +59,3 @@ INSERT INTO orders (id, customer_id, order_date, total) VALUES
   (1, 1, '2025-01-01', 100.0),
   (2, 2, '2025-02-01', 250.5);
 
--- Optional: update sequences if using SERIAL in other setups
--- SELECT setval(pg_get_serial_sequence('departments','id'), (SELECT MAX(id) FROM departments));

@@ -1,4 +1,4 @@
-// Programmatically generate 90 sample assignments (30 Easy, 30 Medium, 30 Hard)
+
 const difficulties = Array.from({ length: 90 }, (_, i) => {
   const idx = i + 1;
   if (idx <= 30) return 'Easy';
@@ -31,7 +31,7 @@ const commonTables = [
 
 const sampleData = [];
 
-// A small set of realistic SQL problem templates to rotate through.
+
 const templates = [
   {
     titleSuffix: 'List Departments',
